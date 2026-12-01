@@ -38,12 +38,12 @@ export const Dashboard: React.FC = () => {
   }, []);
 
   const statCards = [
-    { label: 'Total Movies', value: stats.totalMovies, icon: Film, color: 'red', link: '/admin/movies' },
-    { label: 'Blog Posts', value: stats.totalPosts, icon: BookOpen, color: 'purple', link: '/admin/posts' },
-    { label: 'Total Views', value: stats.totalViews.toLocaleString(), icon: Eye, color: 'blue', link: '/admin/analytics' },
-    { label: 'Categories', value: stats.totalCategories, icon: Tag, color: 'green', link: '/admin/categories' },
-    { label: 'Active Ads', value: stats.totalAds, icon: Megaphone, color: 'orange', link: '/admin/ads' },
-    { label: 'Comments', value: stats.totalComments, icon: MessageCircle, color: 'pink', link: '/admin/comments' },
+    { label: 'Total Movies', value: stats.totalMovies, icon: Film, color: 'red', link: '/hexa-panel/movies' },
+    { label: 'Blog Posts', value: stats.totalPosts, icon: BookOpen, color: 'purple', link: '/hexa-panel/posts' },
+    { label: 'Total Views', value: stats.totalViews.toLocaleString(), icon: Eye, color: 'blue', link: '/hexa-panel/analytics' },
+    { label: 'Categories', value: stats.totalCategories, icon: Tag, color: 'green', link: '/hexa-panel/categories' },
+    { label: 'Active Ads', value: stats.totalAds, icon: Megaphone, color: 'orange', link: '/hexa-panel/ads' },
+    { label: 'Comments', value: stats.totalComments, icon: MessageCircle, color: 'pink', link: '/hexa-panel/comments' },
   ];
 
   const colorMap: Record<string, string> = {
@@ -64,10 +64,10 @@ export const Dashboard: React.FC = () => {
           <p className="text-gray-400 text-sm mt-0.5">Welcome back! Here's what's happening.</p>
         </div>
         <div className="flex gap-2">
-          <Link to="/admin/movies/new" className="flex items-center gap-1.5 px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">
+          <Link to="/hexa-panel/movies/new" className="flex items-center gap-1.5 px-3 py-2 bg-red-600 hover:bg-red-700 text-white text-sm font-medium rounded-lg transition-colors">
             <Plus size={15} /> Add Movie
           </Link>
-          <Link to="/admin/posts/new" className="flex items-center gap-1.5 px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium rounded-lg transition-colors">
+          <Link to="/hexa-panel/posts/new" className="flex items-center gap-1.5 px-3 py-2 bg-gray-700 hover:bg-gray-600 text-white text-sm font-medium rounded-lg transition-colors">
             <Plus size={15} /> Add Post
           </Link>
         </div>
@@ -93,10 +93,10 @@ export const Dashboard: React.FC = () => {
       {/* Quick Actions */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
         {[
-          { label: 'Add Movie', href: '/admin/movies/new', icon: Film, color: 'bg-red-600 hover:bg-red-700' },
-          { label: 'New Post', href: '/admin/posts/new', icon: BookOpen, color: 'bg-purple-600 hover:bg-purple-700' },
-          { label: 'Add Category', href: '/admin/categories', icon: Tag, color: 'bg-green-600 hover:bg-green-700' },
-          { label: 'Manage Ads', href: '/admin/ads', icon: Megaphone, color: 'bg-orange-600 hover:bg-orange-700' },
+          { label: 'Add Movie', href: '/hexa-panel/movies/new', icon: Film, color: 'bg-red-600 hover:bg-red-700' },
+          { label: 'New Post', href: '/hexa-panel/posts/new', icon: BookOpen, color: 'bg-purple-600 hover:bg-purple-700' },
+          { label: 'Add Category', href: '/hexa-panel/categories', icon: Tag, color: 'bg-green-600 hover:bg-green-700' },
+          { label: 'Manage Ads', href: '/hexa-panel/ads', icon: Megaphone, color: 'bg-orange-600 hover:bg-orange-700' },
         ].map(({ label, href, icon: Icon, color }) => (
           <Link
             key={href}
@@ -117,7 +117,7 @@ export const Dashboard: React.FC = () => {
             <h3 className="font-semibold text-white flex items-center gap-2">
               <Film size={16} className="text-red-400" /> Recent Movies
             </h3>
-            <Link to="/admin/movies" className="text-xs text-red-400 hover:text-red-300">View All</Link>
+            <Link to="/hexa-panel/movies" className="text-xs text-red-400 hover:text-red-300">View All</Link>
           </div>
           <div className="divide-y divide-gray-800">
             {movies.map((movie) => (
@@ -151,7 +151,7 @@ export const Dashboard: React.FC = () => {
             <h3 className="font-semibold text-white flex items-center gap-2">
               <BookOpen size={16} className="text-purple-400" /> Recent Posts
             </h3>
-            <Link to="/admin/posts" className="text-xs text-red-400 hover:text-red-300">View All</Link>
+            <Link to="/hexa-panel/posts" className="text-xs text-red-400 hover:text-red-300">View All</Link>
           </div>
           <div className="divide-y divide-gray-800">
             {posts.map((post) => (
