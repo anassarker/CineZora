@@ -34,7 +34,7 @@ export const BlogPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-950">
-      <Seo title="Movie Blog" description="Movie reviews, news and entertainment articles from CineZora — top lists, director guides and streaming picks." path="/blog" />
+      <Seo title="Movie Blog" description="Movie reviews, news and entertainment articles from CineZora, top lists, director guides and streaming picks." path="/blog" />
       <Navbar />
 
       <div className="pt-16">

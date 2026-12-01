@@ -45,7 +45,7 @@ export const MoviesPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gray-950">
-      <Seo title="All Movies" description="Browse all movies on CineZora — ratings, trailers, storylines and download guides across action, drama, sci-fi and more." path="/movies" />
+      <Seo title="All Movies" description="Browse all movies on CineZora, ratings, trailers, storylines and download guides across action, drama, sci-fi and more." path="/movies" />
       <Navbar />
 
       {/* Hero */}

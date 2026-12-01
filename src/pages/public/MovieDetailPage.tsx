@@ -420,7 +420,7 @@ export const MovieDetailPage: React.FC = () => {
                 <h3 className="text-sm font-semibold text-gray-300 mb-4">Leave a Comment</h3>
                 {commentSubmitted && (
                   <p className="mb-4 text-sm text-green-400 bg-green-900/20 border border-green-800/40 rounded-lg px-3 py-2.5">
-                    Thanks — your comment is awaiting moderation.
+                    Thanks, your comment is awaiting moderation.
                   </p>
                 )}
                 {commentError && (

@@ -254,7 +254,7 @@ export const BlogDetailPage: React.FC = () => {
 
                 {commentSubmitted && (
                   <p className="mb-4 text-sm text-green-400 bg-green-900/20 border border-green-800/40 rounded-lg px-3 py-2.5">
-                    Thanks — your comment is awaiting moderation.
+                    Thanks, your comment is awaiting moderation.
                   </p>
                 )}
                 {commentError && (

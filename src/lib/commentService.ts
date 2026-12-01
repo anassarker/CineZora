@@ -14,7 +14,7 @@ export interface CommentTarget {
 }
 
 export const commentService = {
-  /** Public read path — RLS only exposes approved comments to anonymous visitors. */
+  /** Public read path, RLS only exposes approved comments to anonymous visitors. */
   async getApprovedComments({ movieId, postId }: CommentTarget): Promise<Comment[]> {
     let query = supabase
       .from('comments')
@@ -28,7 +28,7 @@ export const commentService = {
     return (data || []) as Comment[];
   },
 
-  /** Public write path — always inserted unapproved; an admin moderates it later. */
+  /** Public write path, always inserted unapproved; an admin moderates it later. */
   async submitComment(input: {
     movie_id?: string;
     post_id?: string;
@@ -52,7 +52,7 @@ export const commentService = {
     return data as Comment;
   },
 
-  /** Admin read path — RLS lets admins (public.is_admin()) see every comment. */
+  /** Admin read path, RLS lets admins (public.is_admin()) see every comment. */
   async getAllComments(): Promise<Comment[]> {
     const { data, error } = await supabase
       .from('comments')

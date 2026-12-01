@@ -19,7 +19,7 @@ export const AboutPage: React.FC = () => {
   const { settings } = useSiteStore();
   return (
     <PageWrapper>
-      <Seo title="About Us" description="About CineZora — your destination for movie reviews, trailers, ratings and entertainment news." path="/about" />
+      <Seo title="About Us" description="About CineZora, your destination for movie reviews, trailers, ratings and entertainment news." path="/about" />
       <h1 className="text-4xl font-black text-white mb-6">About {settings.site_name}</h1>
       <div className="prose prose-invert max-w-none">
         <p className="text-gray-300 text-lg leading-relaxed mb-6">
