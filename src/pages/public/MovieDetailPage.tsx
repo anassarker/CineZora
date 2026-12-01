@@ -9,7 +9,7 @@ import { Badge } from '../../components/ui/Badge';
 import { dataService } from '../../lib/mockData';
 import { contentService } from '../../lib/contentService';
 import { commentService, isUuid } from '../../lib/commentService';
-import { isSupabaseConfigured } from '../../lib/supabase';
+import { supabase, isSupabaseConfigured } from '../../lib/supabase';
 import { Seo } from '../../components/shared/Seo';
 import { SITE_URL } from '../../lib/site';
 import type { Movie, Comment } from '../../lib/supabase';
@@ -42,6 +42,16 @@ export const MovieDetailPage: React.FC = () => {
       setRelatedMovies(related);
       const localComments = () => dataService.getComments().filter(c => c.movie_id === found.id && c.is_approved);
       if (isSupabaseConfigured && isUuid(found.id)) {
+        // Count this view (best-effort; the RPC bumps movies.views by 1 and
+        // returns the new total so the reader sees the live number).
+        supabase.rpc('increment_movie_views', { p_movie_id: found.id }).then(
+          ({ data }) => {
+            if (typeof data === 'number') {
+              setMovie(prev => (prev && prev.id === found.id ? { ...prev, views: data } : prev));
+            }
+          },
+          () => { /* view counting must never break the page */ }
+        );
         commentService.getApprovedComments({ movieId: found.id })
           .then(setComments)
           .catch(() => setComments(localComments()));
