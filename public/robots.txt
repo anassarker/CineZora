@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://cinezora-movies-watchenjoy.netlify.app/sitemap.xml
+Sitemap: https://cinezora.pages.dev/sitemap.xml
