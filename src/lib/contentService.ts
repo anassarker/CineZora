@@ -17,7 +17,7 @@ export const contentService = {
   async getPublishedMovies(): Promise<Movie[]> {
     return withFallback(async () => {
       const { data, error } = await supabase
-        .from('movies').select('*').eq('status', 'published')
+        .from('movies').select('*, category:categories(*)').eq('status', 'published')
         .order('created_at', { ascending: false });
       if (error) throw error;
       return (data || []) as Movie[];
@@ -27,10 +27,23 @@ export const contentService = {
   async getMovies(): Promise<Movie[]> {
     return withFallback(async () => {
       const { data, error } = await supabase
-        .from('movies').select('*').order('created_at', { ascending: false });
+        .from('movies').select('*, category:categories(*)').order('created_at', { ascending: false });
       if (error) throw error;
       return (data || []) as Movie[];
     }, mockMovies);
+  },
+
+  // Lightweight list for the footer: only the fields it renders, so the
+  // footer populates fast on every page instead of waiting on the full
+  // catalog payload.
+  async getRecentMovies(limit = 5): Promise<Movie[]> {
+    return withFallback(async () => {
+      const { data, error } = await supabase
+        .from('movies').select('id, title, slug, poster, year').eq('status', 'published')
+        .order('created_at', { ascending: false }).limit(limit);
+      if (error) throw error;
+      return (data || []) as Movie[];
+    }, mockMovies.filter(m => m.status === 'published').slice(0, limit));
   },
 
   async getPosts(): Promise<Post[]> {

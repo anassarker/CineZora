@@ -19,12 +19,14 @@ export const Footer: React.FC = () => {
   const [recentMovies, setRecentMovies] = useState<Movie[]>([]);
 
   useEffect(() => {
-    void Promise.all([supabaseService.getCategories(), contentService.getPublishedMovies()])
-      .then(([categoryData, movieData]) => {
-        setCategories(categoryData.slice(0, 8));
-        setRecentMovies(movieData.slice(0, 5));
-      })
-      .catch(error => console.error('Failed to load footer content', error));
+    // Fetch each column independently with a lightweight recent-movies
+    // query, so one slow or failed request cannot leave both empty.
+    void supabaseService.getCategories()
+      .then(categoryData => setCategories(categoryData.slice(0, 8)))
+      .catch(error => console.error('Failed to load footer categories', error));
+    void contentService.getRecentMovies(5)
+      .then(setRecentMovies)
+      .catch(error => console.error('Failed to load footer recent movies', error));
   }, []);
 
   return (
