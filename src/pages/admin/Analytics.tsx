@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Eye, Film, BookOpen, TrendingUp, Star, BarChart3 } from 'lucide-react';
 import { AdminLayout } from './AdminLayout';
-import { dataService } from '../../lib/mockData';
+import { supabase } from '../../lib/supabase';
 import type { Movie, Post } from '../../lib/supabase';
 
 export const Analytics: React.FC = () => {
@@ -9,19 +9,25 @@ export const Analytics: React.FC = () => {
   const [posts, setPosts] = useState<Post[]>([]);
 
   useEffect(() => {
-    setMovies(dataService.getMovies().sort((a, b) => b.views - a.views));
-    setPosts(dataService.getPosts().sort((a, b) => b.views - a.views));
+    (async () => {
+      const [mv, ps] = await Promise.all([
+        supabase.from('movies').select('*'),
+        supabase.from('posts').select('*'),
+      ]);
+      setMovies(((mv.data ?? []) as Movie[]).sort((a, b) => (b.views ?? 0) - (a.views ?? 0)));
+      setPosts(((ps.data ?? []) as Post[]).sort((a, b) => (b.views ?? 0) - (a.views ?? 0)));
+    })();
   }, []);
 
-  const totalMovieViews = movies.reduce((a, m) => a + m.views, 0);
-  const totalPostViews = posts.reduce((a, p) => a + p.views, 0);
+  const totalMovieViews = movies.reduce((a, m) => a + (m.views ?? 0), 0);
+  const totalPostViews = posts.reduce((a, p) => a + (p.views ?? 0), 0);
   const totalViews = totalMovieViews + totalPostViews;
 
   const statCards = [
-    { label: 'Total Views', value: totalViews.toLocaleString(), icon: Eye, color: 'blue', change: '+12%' },
-    { label: 'Movie Views', value: totalMovieViews.toLocaleString(), icon: Film, color: 'red', change: '+8%' },
-    { label: 'Blog Views', value: totalPostViews.toLocaleString(), icon: BookOpen, color: 'purple', change: '+15%' },
-    { label: 'Avg Rating', value: (movies.reduce((a, m) => a + m.rating, 0) / movies.length || 0).toFixed(1), icon: Star, color: 'yellow', change: '+0.2' },
+    { label: 'Total Views', value: totalViews.toLocaleString(), icon: Eye, color: 'blue', change: '' },
+    { label: 'Movie Views', value: totalMovieViews.toLocaleString(), icon: Film, color: 'red', change: '' },
+    { label: 'Blog Views', value: totalPostViews.toLocaleString(), icon: BookOpen, color: 'purple', change: '' },
+    { label: 'Avg Rating', value: (movies.reduce((a, m) => a + m.rating, 0) / movies.length || 0).toFixed(1), icon: Star, color: 'yellow', change: '' },
   ];
 
   const colorMap: Record<string, string> = {
@@ -31,8 +37,8 @@ export const Analytics: React.FC = () => {
     yellow: 'bg-yellow-600/20 text-yellow-400',
   };
 
-  const maxMovieViews = Math.max(...movies.map(m => m.views), 1);
-  const maxPostViews = Math.max(...posts.map(p => p.views), 1);
+  const maxMovieViews = Math.max(...movies.map(m => (m.views ?? 0)), 1);
+  const maxPostViews = Math.max(...posts.map(p => (p.views ?? 0)), 1);
 
   return (
     <AdminLayout>
@@ -73,7 +79,7 @@ export const Analytics: React.FC = () => {
                   </div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs text-yellow-400">⭐ {movie.rating}</span>
-                    <span className="text-xs text-gray-400 font-medium">{movie.views.toLocaleString()}</span>
+                    <span className="text-xs text-gray-400 font-medium">{(movie.views ?? 0).toLocaleString()}</span>
                   </div>
                 </div>
                 <div className="h-1.5 bg-gray-800 rounded-full ml-[26px] overflow-hidden">
@@ -102,7 +108,7 @@ export const Analytics: React.FC = () => {
                     <img src={post.featured_image} alt="" className="w-10 h-7 object-cover rounded" />
                     <span className="text-sm text-white truncate max-w-[160px]">{post.title}</span>
                   </div>
-                  <span className="text-xs text-gray-400 font-medium">{post.views.toLocaleString()}</span>
+                  <span className="text-xs text-gray-400 font-medium">{(post.views ?? 0).toLocaleString()}</span>
                 </div>
                 <div className="h-1.5 bg-gray-800 rounded-full ml-[26px] overflow-hidden">
                   <div

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Film, BookOpen, Eye, Tag, Megaphone, TrendingUp, Plus, Clock, Star, MessageCircle } from 'lucide-react';
 import { AdminLayout } from './AdminLayout';
-import { dataService } from '../../lib/mockData';
+import { supabase } from '../../lib/supabase';
 import type { Movie, Post } from '../../lib/supabase';
 import { format } from 'date-fns';
 
@@ -19,22 +19,27 @@ export const Dashboard: React.FC = () => {
   });
 
   useEffect(() => {
-    const m = dataService.getMovies();
-    const p = dataService.getPosts();
-    const c = dataService.getCategories();
-    const a = dataService.getAds();
-    const comments = dataService.getComments();
-
-    setMovies(m.slice(0, 5));
-    setPosts(p.slice(0, 5));
-    setStats({
-      totalMovies: m.length,
-      totalPosts: p.length,
-      totalViews: [...m, ...p].reduce((acc, item) => acc + item.views, 0),
-      totalCategories: c.length,
-      totalAds: a.length,
-      totalComments: comments.length,
-    });
+    (async () => {
+      const [mv, ps, ct, ad, cm] = await Promise.all([
+        supabase.from('movies').select('*').order('created_at', { ascending: false }),
+        supabase.from('posts').select('*').order('created_at', { ascending: false }),
+        supabase.from('categories').select('id'),
+        supabase.from('ads').select('id,is_active'),
+        supabase.from('comments').select('id'),
+      ]);
+      const m = (mv.data ?? []) as Movie[];
+      const p = (ps.data ?? []) as Post[];
+      setMovies(m.slice(0, 5));
+      setPosts(p.slice(0, 5));
+      setStats({
+        totalMovies: m.length,
+        totalPosts: p.length,
+        totalViews: [...m, ...p].reduce((acc, item) => acc + (item.views ?? 0), 0),
+        totalCategories: ct.data?.length ?? 0,
+        totalAds: (ad.data ?? []).filter((a: any) => a.is_active).length,
+        totalComments: cm.data?.length ?? 0,
+      });
+    })();
   }, []);
 
   const statCards = [
@@ -137,7 +142,7 @@ export const Dashboard: React.FC = () => {
                     {movie.status}
                   </span>
                   <span className="text-xs text-gray-500 flex items-center gap-1">
-                    <Eye size={10} />{movie.views.toLocaleString()}
+                    <Eye size={10} />{(movie.views ?? 0).toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -164,7 +169,7 @@ export const Dashboard: React.FC = () => {
                       <Clock size={10} />{format(new Date(post.created_at), 'MMM dd')}
                     </span>
                     <span className="flex items-center gap-1 text-xs text-gray-500">
-                      <Eye size={10} />{post.views.toLocaleString()}
+                      <Eye size={10} />{(post.views ?? 0).toLocaleString()}
                     </span>
                   </div>
                 </div>
@@ -203,7 +208,7 @@ export const Dashboard: React.FC = () => {
                             {isMovie ? 'Movie' : 'Blog'}
                           </span>
                           <span className="text-xs text-gray-400 flex items-center gap-1">
-                            <Eye size={10} />{item.views.toLocaleString()}
+                            <Eye size={10} />{(item.views ?? 0).toLocaleString()}
                           </span>
                         </div>
                       </div>
