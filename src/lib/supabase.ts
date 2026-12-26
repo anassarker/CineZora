@@ -86,6 +86,11 @@ export interface Movie {
   year: number;
   rating: number;
   movie_cast: string[];
+  cast_details?: { name: string; character?: string | null; photo?: string | null }[];
+  runtime_minutes?: number | null;
+  release_date?: string | null;
+  language?: string | null;
+  media_type?: string | null;
   /** Legacy compatibility only; new records must use movie_cast. */
   cast?: string[];
   director: string;

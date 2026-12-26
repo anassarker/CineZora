@@ -222,10 +222,32 @@ export const MovieDetailPage: React.FC = () => {
               <p className="text-gray-300 leading-relaxed mb-6">{movie.description}</p>
 
               {/* Cast */}
-              <div className="mb-4">
-                <span className="text-sm text-gray-500 font-medium">Cast: </span>
-                <span className="text-sm text-gray-300">{((movie as any).movie_cast || (movie as any).cast || []).join(', ')}</span>
-              </div>
+              {movie.cast_details && movie.cast_details.length > 0 ? (
+                <div className="mb-5">
+                  <h2 className="text-sm font-semibold text-gray-400 mb-3">Cast</h2>
+                  <div className="flex gap-4 overflow-x-auto pb-2">
+                    {movie.cast_details.map((c) => (
+                      <div key={c.name} className="flex-shrink-0 w-20 text-center">
+                        {c.photo ? (
+                          <img src={c.photo} alt={c.name} loading="lazy"
+                            className="w-20 h-24 object-cover rounded-xl border border-gray-800" />
+                        ) : (
+                          <div className="w-20 h-24 rounded-xl border border-gray-800 bg-gray-800 flex items-center justify-center text-gray-500 text-xl font-bold">
+                            {c.name.charAt(0)}
+                          </div>
+                        )}
+                        <p className="text-xs text-white font-medium mt-1.5 leading-tight">{c.name}</p>
+                        {c.character && <p className="text-[11px] text-gray-500 leading-tight">as {c.character}</p>}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="mb-4">
+                  <span className="text-sm text-gray-500 font-medium">Cast: </span>
+                  <span className="text-sm text-gray-300">{((movie as any).movie_cast || (movie as any).cast || []).join(', ')}</span>
+                </div>
+              )}
 
               {/* Action Buttons */}
               <div className="flex flex-wrap gap-3 mb-6">
@@ -307,13 +329,16 @@ export const MovieDetailPage: React.FC = () => {
               <h2 className="text-lg font-bold text-white mb-4">Movie Details</h2>
               <div className="grid grid-cols-2 gap-4">
                 {[
-                  { label: 'Director', value: movie.director ?? 'N/A' },
+                  { label: movie.media_type === 'series' ? 'Creator' : 'Director', value: movie.director ?? '' },
                   { label: 'Release Year', value: (movie.year ?? '').toString() },
+                  ...(movie.release_date ? [{ label: 'Release Date', value: format(new Date(movie.release_date + 'T00:00:00'), 'MMM dd, yyyy') }] : []),
+                  ...(movie.runtime_minutes ? [{ label: movie.media_type === 'series' ? 'Episode Runtime' : 'Runtime', value: `${Math.floor(movie.runtime_minutes / 60) > 0 ? `${Math.floor(movie.runtime_minutes / 60)}h ` : ''}${movie.runtime_minutes % 60}m` }] : []),
+                  ...(movie.language ? [{ label: 'Language', value: movie.language }] : []),
                   { label: 'Rating', value: `${movie.rating ?? 0}/10` },
                   { label: 'Genre', value: (movie.genre ?? []).join(', ') },
                   { label: 'Cast', value: (movie.movie_cast ?? (movie as any).cast ?? []).slice(0, 3).join(', ') },
-                  { label: 'Category', value: movie.category?.name || 'N/A' },
-                ].map(({ label, value }) => (
+                  { label: 'Category', value: movie.category?.name || '' },
+                ].filter(({ value }) => value).map(({ label, value }) => (
                   <div key={label} className="border-b border-gray-800 pb-3">
                     <dt className="text-xs text-gray-500 uppercase font-medium mb-1">{label}</dt>
                     <dd className="text-sm text-gray-300">{value}</dd>
